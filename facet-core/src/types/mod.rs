@@ -137,6 +137,8 @@ pub enum ShapeAttribute {
     RenameAll(&'static str),
     /// Custom field attribute containing arbitrary text
     Arbitrary(&'static str),
+    /// Indicates that this shape should implement to_repr().
+    ToRepr,
 }
 
 impl Shape {
@@ -178,6 +180,12 @@ impl Shape {
     #[inline]
     pub fn has_default_attr(&self) -> bool {
         self.attributes.contains(&ShapeAttribute::Default)
+    }
+
+    /// See [`ShapeAttribute::ToRepr`]
+    #[inline]
+    pub fn has_to_repr_attr(&self) -> bool {
+        self.attributes.contains(&ShapeAttribute::ToRepr)
     }
 
     /// See [`ShapeAttribute::RenameAll`]

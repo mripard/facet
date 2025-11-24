@@ -1,4 +1,4 @@
-use crate::{PtrConst, PtrMut, PtrUninit, TypedPtrConst, TypedPtrMut, TypedPtrUninit};
+use crate::{EnumRepr, PtrConst, PtrMut, PtrUninit, TypedPtrConst, TypedPtrMut, TypedPtrUninit};
 use bitflags::bitflags;
 use core::{cmp::Ordering, marker::PhantomData, mem};
 
@@ -157,6 +157,8 @@ impl core::fmt::Display for ParseError {
 }
 
 impl core::error::Error for ParseError {}
+
+pub type ToReprFn = for<'src> fn(source: PtrConst<'src>) -> EnumRepr;
 
 /// Function to try converting from another type
 ///
@@ -540,6 +542,9 @@ pub struct ValueVTable {
 
     /// cf. [`ParseFn`]
     pub parse: Option<ParseFn>,
+
+    /// cf. [`ToReprFn`]
+    pub to_repr: Option<ToReprFn>,
 
     /// cf. [`TryFromFn`]
     ///

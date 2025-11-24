@@ -641,3 +641,45 @@ fn test_transparent_newtype() {
         panic!("Expected Struct innards");
     }
 }
+
+#[test]
+fn test_enum_to_repr() {
+    #[repr(usize)]
+    #[derive(Facet)]
+    #[facet(to_repr)]
+    enum TestEnum {
+        Value1,
+        Value2,
+    }
+
+    assert_eq!(TestEnum::Value1.to_repr(), 0usize);
+    assert_eq!(TestEnum::Value2.to_repr(), 1usize);
+}
+
+#[test]
+fn test_enum_explicit_discriminant_to_repr() {
+    #[repr(Rust)]
+    #[derive(Facet)]
+    #[facet(to_repr)]
+    enum TestEnum {
+        Value1 = 1,
+        Value2 = 3,
+    }
+
+    assert_eq!(TestEnum::Value1.to_repr(), 1usize);
+    assert_eq!(TestEnum::Value2.to_repr(), 3usize);
+}
+
+#[test]
+fn test_enum_u16_to_repr() {
+    #[repr(u16)]
+    #[derive(Facet)]
+    #[facet(to_repr)]
+    enum TestEnum {
+        Value1,
+        Value2,
+    }
+
+    assert_eq!(TestEnum::Value1.to_repr(), 0u16);
+    assert_eq!(TestEnum::Value2.to_repr(), 1u16);
+}
